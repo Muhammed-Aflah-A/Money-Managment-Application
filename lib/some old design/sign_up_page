@@ -1,0 +1,143 @@
+// import 'package:flutter/material.dart';
+// import 'package:money_managment_app/notifier/sign_up_page_provider.dart';
+// import 'package:money_managment_app/widgets/auth_button_widget.dart';
+// import 'package:money_managment_app/widgets/text_form_field_widget.dart';
+// import 'package:provider/provider.dart';
+
+// class SignUpPage extends StatefulWidget {
+//   const SignUpPage({super.key});
+
+//   @override
+//   State<SignUpPage> createState() => _SignUpPageState();
+// }
+
+// class _SignUpPageState extends State<SignUpPage> {
+//   @override
+//   Widget build(BuildContext context) {
+//     final signUpProvider = context.watch<SignUpPageProvider>();
+//     return Scaffold(
+//       body: SafeArea(
+//         child: ListView(
+//           padding: const EdgeInsets.all(20),
+//           children: [
+//             const SizedBox(height: 100),
+//             Card(
+//               elevation: 4,
+//               child: Padding(
+//                 padding: const EdgeInsets.all(20),
+//                 child: Column(
+//                   children: [
+//                     const Text(
+//                       'Create Account',
+//                       style: TextStyle(
+//                         fontSize: 28,
+//                         fontWeight: FontWeight.bold,
+//                       ),
+//                     ),
+//                     const SizedBox(height: 25),
+//                     Form(
+//                       key: signUpProvider.formKey,
+//                       child: Column(
+//                         children: [
+//                           TextFormFieldWidget(
+//                             focusNode: signUpProvider.emailFocusNode,
+//                             labelText: 'Email',
+//                             hintText: 'Enter your email',
+//                             prefixIcon: Icons.email_outlined,
+//                             keyboardType: TextInputType.emailAddress,
+//                             textInputAction: TextInputAction.next,
+//                             validator: signUpProvider.validateEmail,
+//                             onSaved: (value) {
+//                               signUpProvider.email = value;
+//                             },
+//                             onFieldSubmitted: (_) {
+//                               FocusScope.of(
+//                                 context,
+//                               ).requestFocus(signUpProvider.passwordFocusNode);
+//                             },
+//                           ),
+//                           const SizedBox(height: 15),
+//                           TextFormFieldWidget(
+//                             focusNode: signUpProvider.passwordFocusNode,
+//                             obscureText: true,
+//                             textInputAction: TextInputAction.next,
+//                             labelText: 'Password',
+//                             hintText: 'Enter your password',
+//                             prefixIcon: Icons.lock_outline,
+//                             validator: signUpProvider.validatePassword,
+//                             onChanged: (value) {
+//                               signUpProvider.password = value;
+//                             },
+//                             onSaved: (value) {
+//                               signUpProvider.password = value;
+//                             },
+//                             onFieldSubmitted: (_) {
+//                               FocusScope.of(context).requestFocus(
+//                                 signUpProvider.confirmPasswordFocusNode,
+//                               );
+//                             },
+//                           ),
+//                           const SizedBox(height: 15),
+//                           TextFormFieldWidget(
+//                             focusNode: signUpProvider.confirmPasswordFocusNode,
+//                             obscureText: true,
+//                             textInputAction: TextInputAction.done,
+//                             labelText: 'Confirm Password',
+//                             hintText: 'Re-enter your password',
+//                             prefixIcon: Icons.lock_outline,
+//                             validator: signUpProvider.validateConfirmPassword,
+//                             onSaved: (value) {
+//                               signUpProvider.confirmPassword = value;
+//                             },
+//                             onFieldSubmitted: (_) {
+//                               FocusScope.of(context).unfocus();
+//                             },
+//                           ),
+//                           const SizedBox(height: 20),
+//                           AuthButtonWidget(
+//                             text: 'Create Account',
+//                             isLoading: signUpProvider.isLoading,
+//                             onPressed: () async {
+//                               final message = await signUpProvider
+//                                   .validateAndSignUp();
+//                               if (!context.mounted || message.isEmpty) {
+//                                 return;
+//                               }
+//                               ScaffoldMessenger.of(
+//                                 context,
+//                               ).showSnackBar(SnackBar(content: Text(message)));
+//                               if (message == 'Registration successful') {
+//                                 Navigator.pop(context);
+//                                 signUpProvider.formKey.currentState!.reset();
+//                               }
+//                             },
+//                           ),
+//                         ],
+//                       ),
+//                     ),
+//                     const SizedBox(height: 20),
+//                     Row(
+//                       mainAxisAlignment: MainAxisAlignment.center,
+//                       children: [
+//                         const Text('Already have an account?'),
+//                         TextButton(
+//                           onPressed: () {
+//                             Navigator.pop(context);
+//                           },
+//                           style: TextButton.styleFrom(
+//                             foregroundColor: Colors.blue,
+//                           ),
+//                           child: const Text('Sign In'),
+//                         ),
+//                       ],
+//                     ),
+//                   ],
+//                 ),
+//               ),
+//             ),
+//           ],
+//         ),
+//       ),
+//     );
+//   }
+// }
